@@ -1,5 +1,5 @@
 # Introduction
-OS Layering is currently in Tech Preview for Red Hat OpenShift (OCP) 4.17 release.  Please note that it will be generally available in release 4.18.  
+OS Layering is currently in Tech Preview for Red Hat OpenShift (OCP) 4.17 release.  Please note that it will be generally available in release 4.18.  We will be using the Cisco ENIC driver as an example for this wiki.
 
 # Tech Preview and Upgrade
 To enable tech preview features, please install the 4.17 tech preview release of OCP.  Once installed, it will not be possible to upgrade.  Once 4.18 is released, it will be necessary to redeploy to the latest version.
