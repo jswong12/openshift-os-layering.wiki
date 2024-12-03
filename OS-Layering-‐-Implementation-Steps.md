@@ -51,7 +51,40 @@ oc get secret node-pull-secret -n openshift-machine-config-operator
 ## Second Node Pull Secret
 Repeat the same procedure above but instead of “node-pull-secret”, use a different name (i.e. “node-pull-secret-2”.).
 
-# Create a Machine Configuration Pool
+# Create a Machine Config Pool
+First, create a machine config pool using the following YAML.  Save it as 01-machine-config-pool.yaml.
+```
+apiVersion: machineconfiguration.openshift.io/v1
+kind: MachineConfigPool
+metadata:
+  name: cisco
+spec:
+  machineConfigSelector:
+    matchExpressions:
+      - {key: machineconfiguration.openshift.io/role, operator: In, values: [cisco-driver]}
+  maxUnavailable: null
+  nodeSelector:
+    matchExpressions:
+     - key: hostname
+       operator: In
+       values:
+       - <hostname of worker node>
+       - <hostname of worker node>
+       - <hostname of worker node>
+    matchLabels:
+      node-role.kubernetes.io/cisco-driver: ""
+  paused: false
+```
+Label the worker node.
+```
+oc label node <node name> hostname=<hostname>
+```
+Apply the YAML file.
+```
+oc apply -f 01-machine-config-pool.yaml
+```
+
+# Create a Machine OS Config
 To create a machine config, extract an existing configuration file by following the following steps.  First, extract an existing list of machine configs.
 ```
 oc get machineconfig
