@@ -84,7 +84,7 @@ Apply the YAML file.
 oc apply -f 01-machine-config-pool.yaml
 ```
 
-# Create a Machine OS Config
+# Create a Machine Config
 To create a machine config, extract an existing configuration file by following the following steps.  First, extract an existing list of machine configs.
 ```
 oc get machineconfig
